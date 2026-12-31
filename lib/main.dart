@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'repositories/agri_repository.dart';
 import 'screens/repository_home_screen.dart';
 
-void main() {
-  runApp(AgriApp(repository: AgriRepository()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final repository = await AgriRepository.open();
+  runApp(AgriApp(repository: repository));
 }
 
 class AgriApp extends StatelessWidget {
